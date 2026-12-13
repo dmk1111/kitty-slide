@@ -1,0 +1,8 @@
+{
+  "appId": "app.kittyslide.game",
+  "appName": "Kitty Slide",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
