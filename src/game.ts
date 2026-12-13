@@ -250,6 +250,8 @@ export class Game {
     if (this.pointer || this.won) return;
     const c = this.toCell(e);
     const piece = this.pieceAt(c.x, c.y);
+    // Only touches on a cat count, so a thumb resting on the screen edge never blocks play.
+    if (piece < 0) return;
     this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, piece, done: false };
     this.selected = piece;
     this.canvas.setPointerCapture(e.pointerId);

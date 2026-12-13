@@ -103,7 +103,7 @@ Level map characters: `.` floor, `#` stone, space = no floor, `R O Y G C B P M` 
 
 ## Sounds
 
-The meows are real cat recordings from Wikimedia Commons; see `public/sounds/CREDITS.md`. To add more, drop `meow12.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.
+The meows are real cat recordings from Wikimedia Commons; see `public/sounds/CREDITS.md`. To add more, drop `meow10.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.
 
 ## iPad later
 
