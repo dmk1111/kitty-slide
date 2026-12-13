@@ -15,13 +15,67 @@ Each new idea starts with a guided intro level, where a hand shows every move. T
 
 ## Install on the tablet
 
-Every push to `main` builds a signed APK on GitHub Actions and publishes it as a release. Open this link in the tablet's browser:
+Every push to `main` builds a signed APK on GitHub Actions and publishes it on the [Releases page](https://github.com/dmk1111/kitty-slide/releases). This link always points to the newest build:
 
 **https://github.com/dmk1111/kitty-slide/releases/latest/download/kitty-slide.apk**
 
-1. The first time, Android asks to allow "Install unknown apps" for the browser. Allow it, then tap Install.
-2. Later builds install over the old one and keep the kid's progress, because every build is signed with the same key (`android/app/kittyslide-family.keystore`).
-3. Optional but handy: turn on **App pinning** (Settings → Security → App pinning), so the game can be pinned and the kid can't wander into other apps.
+Android only installs apps from outside the Play Store after you allow it once, so the first install takes a few extra taps. Menu names differ a little between tablet brands, and the Samsung wording is given in brackets.
+
+### 1. Download the APK
+
+1. On the tablet, open Chrome (or the browser you normally use) and type the link above.
+2. Chrome may warn that "this type of file can harm your device". Tap **Download anyway**. The warning appears for every APK; it is not specific to this game.
+3. When the download finishes, tap **Open** in the bar at the bottom. If you missed it, open the **Files** app (Samsung: **My Files**) → **Downloads** and tap `kitty-slide.apk`.
+
+### 2. Allow installing from this browser (first time only)
+
+1. Android says the browser is not allowed to install unknown apps. Tap **Settings** in that message.
+2. Turn on **Allow from this source** (Samsung: **Allow permission**).
+3. Tap Back to return to the installer.
+
+You can also do this ahead of time: **Settings → Apps → Special app access → Install unknown apps → Chrome → Allow from this source** (Samsung: **Settings → Apps → ⋮ → Special access → Install unknown apps**). If you want to tighten things again after installing, turn the switch back off. You only need it on while installing or updating.
+
+### 3. Install
+
+1. Tap **Install**.
+2. **Google Play Protect** may say the app is unknown or "Blocked by Play Protect". This happens because the game is not from the Play Store. Tap **More details → Install anyway**. If it offers to send the app for scanning, either answer is fine.
+3. Tap **Open**, or find the pink cat icon **Kitty Slide** on the home screen.
+
+The game asks for no permissions and has no internet access, so it cannot show ads, open links or make purchases.
+
+### Updating
+
+Open the same link again, download and tap **Install** (Android says "Do you want to update this app?"). Progress is kept, because every build is signed with the same key (`android/app/kittyslide-family.keystore`).
+
+Do **not** uninstall before updating: uninstalling deletes the saved progress.
+
+### Making it kid-proof (optional)
+
+- **App pinning** keeps the kid inside the game. Turn it on in **Settings → Security → App pinning** (Samsung: **Settings → Security and privacy → More security settings → Pin app**). Then open the game, open the Recents screen, tap the app icon at the top of the card and choose **Pin**. To unpin, hold Back and Recents (or swipe up and hold on gesture navigation).
+- **Google Family Link** or the tablet's kids mode can limit the tablet to chosen apps; add Kitty Slide to the allowed list.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "App not installed" or "package conflicts with an existing package" | A copy signed with a different key is installed (for example an old test build). Uninstall it once, then install again. |
+| "There was a problem parsing the package" | The download was incomplete. Delete the file from Downloads and download it again. |
+| Install button greyed out | A screen filter or floating bubble app is covering the button. Close it and try again. |
+| No sound | Check the speaker button on the game's home screen and the tablet's media volume. |
+| Android refuses the app because of developer verification | Newer Android versions may block apps from unverified developers. Installing over USB still works, see below. |
+
+### Install over USB from the Mac (alternative)
+
+1. On the tablet: **Settings → About tablet → Software information** and tap **Build number** seven times to unlock Developer options.
+2. **Settings → Developer options → USB debugging** on.
+3. Connect the tablet with a USB cable, accept the "Allow USB debugging?" prompt on the tablet, then on the Mac run:
+
+```sh
+curl -L -o kitty-slide.apk https://github.com/dmk1111/kitty-slide/releases/latest/download/kitty-slide.apk
+~/Library/Android/sdk/platform-tools/adb install -r kitty-slide.apk
+```
+
+Turn USB debugging off again afterwards.
 
 ## Build locally
 
