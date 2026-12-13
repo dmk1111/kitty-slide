@@ -13,12 +13,22 @@ Kitty Slide is a private, ad-free puzzle game for the kids. You swipe a cat and 
 
 Each new idea starts with a guided intro level, where a hand shows every move. The level solver checks every level, so all of them can be finished. If the cats get stuck, the game notices and suggests undo. The bulb button shows the next good move.
 
-## Build the Android app
+## Install on the tablet
+
+Every push to `main` builds a signed APK on GitHub Actions and publishes it as a release. Open this link in the tablet's browser:
+
+**https://github.com/dmk1111/kitty-slide/releases/latest/download/kitty-slide.apk**
+
+1. The first time, Android asks to allow "Install unknown apps" for the browser. Allow it, then tap Install.
+2. Later builds install over the old one and keep the kid's progress, because every build is signed with the same key (`android/app/kittyslide-family.keystore`).
+3. Optional but handy: turn on **App pinning** (Settings → Security → App pinning), so the game can be pinned and the kid can't wander into other apps.
+
+## Build locally
 
 ```sh
 npm install
-npm test                      # rules + checks every level is solvable
-npm run android               # builds android/app/build/outputs/apk/debug/app-debug.apk
+npm test          # rules + checks every level is solvable
+npm run android   # android/app/build/outputs/apk/release/app-release.apk
 ```
 
 `npm run android` needs `JAVA_HOME` pointing at a JDK; Android Studio's bundled one works:
@@ -27,13 +37,7 @@ npm run android               # builds android/app/build/outputs/apk/debug/app-d
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ```
 
-### Install on the tablet
-
-1. Copy `app-debug.apk` to the tablet (USB cable, Google Drive, or `adb install -r app-debug.apk`).
-2. Open it on the tablet and allow "Install unknown apps" for the file manager when asked.
-3. Optional but handy: turn on **Screen pinning** (Settings → Security → App pinning), so the game can be pinned and the kid can't wander off into other apps.
-
-Progress is saved on the device. Reinstalling a newer APK over the old one keeps it.
+Install it on a plugged-in tablet with `adb install -r android/app/build/outputs/apk/release/app-release.apk`.
 
 ## Change the levels
 
