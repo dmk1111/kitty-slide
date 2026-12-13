@@ -11,6 +11,14 @@ Kitty Slide is a private, ad-free puzzle game for the kids. You swipe a cat and 
 - Sleepy cats wake up after a number of other cats have gone home (shown on their badge).
 - Locked cats open once another cat slides over the key.
 
+Besides the eight colours there are two patterned families: calico cats (white with orange and dark patches) and tuxedo cats (black with a white bib and socks). Each goes home to the hole with its own patchwork ring.
+
+### Story and Kitty Book
+
+The kittens of Cosy Hollow were scattered across the meadow by a gust of wind, and the player slides each one back to its family's burrow. The story is shown before the first level, and every chapter opens with a one-line story card. The **Kitty Book** (book button on the home screen) collects a page with a picture and a short description for every cat family, cat shape and trick the player has met. New pages are announced on the win card, and a red dot on the book button shows unread pages.
+
+There are 501 levels in 13 chapters. The last five chapters (levels 301–501) start with an intro for the calico and tuxedo cats, then combine several tricks in every level.
+
 Each new idea starts with a guided intro level, where a hand shows every move. The level solver checks every level, so all of them can be finished. If the cats get stuck, the game notices and suggests undo. The bulb button shows the next good move.
 
 ## Install on the tablet
@@ -45,7 +53,7 @@ The game asks for no permissions and has no internet access, so it cannot show a
 
 ### Updating
 
-Open the same link again, download and tap **Install** (Android says "Do you want to update this app?"). Progress is kept, because every build is signed with the same key (`android/app/kittyslide-family.keystore`).
+Open the same link again, download and tap **Install** (Android says "Do you want to update this app?"). Progress is kept, because every build is signed with the same family key (see [Signing key](#signing-key)).
 
 Do **not** uninstall before updating: uninstalling deletes the saved progress.
 
@@ -91,15 +99,31 @@ npm run android   # android/app/build/outputs/apk/release/app-release.apk
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ```
 
+Without the signing key, this local build is signed with the standard Android debug key. That is fine for the emulator, but it cannot update the copy installed from GitHub (Android refuses an update signed with a different key). To build an APK that installs over the tablet's copy, run it through the vault so the build gets the real key:
+
+```sh
+vault-run kitty-slide-keystore KS_PASSWORD -- env KS_FILE="$HOME/.android-keys/kitty-slide.keystore" npm run android
+```
+
 Install it on a plugged-in tablet with `adb install -r android/app/build/outputs/apk/release/app-release.apk`.
+
+## Signing key
+
+Android only lets an app update itself when the new APK is signed with the same key as the installed one, so this key must never change or get lost. Losing it means uninstalling the app on the tablet, which wipes the saved progress. The key is not in the repository; it is kept in three places:
+
+- `~/.android-keys/kitty-slide.keystore` on the Mac, with its password in the local vault item `kitty-slide-keystore`;
+- a copy of the keystore file attached to that same vault item, as the backup;
+- the GitHub repository secrets `KITTY_KEYSTORE_BASE64` (the keystore file, base64-encoded) and `KITTY_KEYSTORE_PASSWORD`, which the CI build uses. GitHub never shows secrets again after they are saved, so they are not a backup.
+
+The CI build fails on purpose when those secrets are missing, so it can never publish an APK signed with some other key.
 
 ## Change the levels
 
 - Intro levels are hand-made in `src/levels/tutorials.ts`.
 - Chapters, sizes and which mechanics each chapter uses are in `src/levels/chapters.ts`.
-- `node scripts/generate.ts [seed]` rebuilds `src/levels/generated.json`. Every generated level is solved by the same engine the game uses before it is kept. Run `npm test` afterwards.
+- `node scripts/generate.ts [seed]` generates levels for chapters that are not in `src/levels/generated.json` yet and keeps existing chapters untouched, so level numbers and saved progress never shift (`--all` regenerates everything). Every generated level is solved by the same engine the game uses before it is kept. Run `npm test` afterwards.
 
-Level map characters: `.` floor, `#` stone, space = no floor, `R O Y G C B P M` = holes (red, orange, yellow, green, cyan, blue, purple, pink), `k` = key, and digits or letters = cats. Each cat id gets a legend entry: `'1': 'r'` for a red cat, plus optional flags `h` / `v` (stripy), `z2` (sleepy until 2 cats are home), and `lock`.
+Level map characters: `.` floor, `#` stone, space = no floor, `R O Y G C B P M A T` = holes (red, orange, yellow, green, cyan, blue, purple, pink, calico, tuxedo), `k` = key, and digits or letters = cats. Each cat id gets a legend entry: `'1': 'r'` for a red cat, plus optional flags `h` / `v` (stripy), `z2` (sleepy until 2 cats are home), and `lock`.
 
 ## Sounds
 

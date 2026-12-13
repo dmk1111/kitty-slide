@@ -63,6 +63,11 @@ export const TUTORIALS: Record<string, Tutorial> = {
     text: 'Sleepy cats wake up after other cats go home. The number shows how many cats they are waiting for.',
     level: { m: ['R...1', '.....', '.....', '.....', 'B...2'], p: { '1': 'r', '2': 'b z1' } },
   },
+  patterns: {
+    id: 'patterns',
+    text: 'Calico and tuxedo cats have patterns instead of one colour. Each one goes home to the hole with its own pattern.',
+    level: { m: ['A...1', '.....', '.....', '.....', '2...T'], p: { '1': 'a', '2': 't' } },
+  },
   key: {
     id: 'key',
     text: 'A locked cat opens when another cat slides over the key.',

@@ -48,10 +48,20 @@ jobs:
       - name: Build web app
         run: npm run build
 
+      # The signing key lives only in repository secrets. Every release must be signed with the
+      # same key, or the tablet refuses to update the app, so a missing secret fails the build.
       - name: Build APK
         env:
           VERSION_CODE: ${{ github.run_number }}
+          KS_BASE64: ${{ secrets.KITTY_KEYSTORE_BASE64 }}
+          KS_PASSWORD: ${{ secrets.KITTY_KEYSTORE_PASSWORD }}
         run: |
+          if [ -z "$KS_BASE64" ] || [ -z "$KS_PASSWORD" ]; then
+            echo "::error::Repository secrets KITTY_KEYSTORE_BASE64 and KITTY_KEYSTORE_PASSWORD are not set"
+            exit 1
+          fi
+          export KS_FILE="$RUNNER_TEMP/kitty-slide.keystore"
+          printf '%s' "$KS_BASE64" | base64 --decode > "$KS_FILE"
           npx cap sync android
           cd android
           chmod +x gradlew

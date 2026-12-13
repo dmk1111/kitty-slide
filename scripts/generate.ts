@@ -2,40 +2,14 @@
 // solver the game uses, so every level is guaranteed to be solvable.
 // Run: node scripts/generate.ts [seed]
 
-import { writeFileSync } from 'node:fs';
-import { CHAPTERS, type GenConfig } from '../src/levels/chapters.ts';
-import { COLORS, parseLevel, initialState, solve, type LevelSrc } from '../src/engine.ts';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { CHAPTERS, type GenConfig, type Mechanic } from '../src/levels/chapters.ts';
+import { SHAPES, rotate } from '../src/shapes.ts';
+import { parseLevel, initialState, solve, type LevelSrc } from '../src/engine.ts';
 
 const PIECE_IDS = '0123456789abcdefghijlnopqrstuvwxyz';
-
-const SHAPES: Record<string, number[][]> = {
-  mono: [[0, 0]],
-  bar2: [[0, 0], [1, 0]],
-  bar3: [[0, 0], [1, 0], [2, 0]],
-  L3: [[0, 0], [1, 0], [0, 1]],
-  L4: [[0, 0], [0, 1], [0, 2], [1, 2]],
-  T4: [[0, 0], [1, 0], [2, 0], [1, 1]],
-  sq: [[0, 0], [1, 0], [0, 1], [1, 1]],
-};
-
-let seed = Number(process.argv[2] ?? 20261213) >>> 0;
-function rnd(): number {
-  seed = (seed + 0x6d2b79f5) >>> 0;
-  let t = seed;
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
-const ri = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
-const pick = <T>(arr: T[]): T => arr[Math.floor(rnd() * arr.length)];
-
-function rotate(cells: number[][], r: number): number[][] {
-  let c = cells.map(([x, y]) => [x, y]);
-  for (let k = 0; k < r; k++) c = c.map(([x, y]) => [-y, x]);
-  const mx = Math.min(...c.map((p) => p[0]));
-  const my = Math.min(...c.map((p) => p[1]));
-  return c.map(([x, y]) => [x - mx, y - my]);
-}
+const PLAIN = 'roygcbpm';
+const FANCY = 'at'; // calico and tuxedo
 
 function tryMake(g: GenConfig): LevelSrc | null {
   const w = ri(g.w[0], g.w[1]);
@@ -55,7 +29,10 @@ function tryMake(g: GenConfig): LevelSrc | null {
     grid[y][x] = '#';
   }
   const nColors = ri(g.colors[0], g.colors[1]);
-  const colors = COLORS.split('').sort(() => rnd() - 0.5).slice(0, nColors);
+  const palette = g.palette ?? PLAIN;
+  let colors = palette.split('').sort(() => rnd() - 0.5).slice(0, nColors);
+  if (g.special && rnd() < g.special && !colors.some((c) => FANCY.includes(c))) colors[0] = pick(FANCY.split(''));
+  colors = [...new Set(colors)];
   for (const c of colors) {
     const f = free();
     const edge = f.filter(([x, y]) => x === 0 || y === 0 || x === w - 1 || y === h - 1);
@@ -97,8 +74,12 @@ function tryMake(g: GenConfig): LevelSrc | null {
   const nPieces = id;
   if (nPieces < 2) return null;
   if (rnd() < g.sleep) {
-    const i = ri(0, nPieces - 1);
-    pieceFlags[i].push('z' + ri(1, Math.min(2, nPieces - 1)));
+    const sleepers = ri(1, Math.min(g.sleepers ?? 1, nPieces - 1));
+    for (let k = 0; k < sleepers; k++) {
+      const i = ri(0, nPieces - 1);
+      if (pieceFlags[i].some((f) => f[0] === 'z')) continue;
+      pieceFlags[i].push('z' + ri(1, Math.min(k + 2, nPieces - 1)));
+    }
   }
   if (rnd() < g.lock) {
     const f = free();
@@ -114,11 +95,15 @@ function tryMake(g: GenConfig): LevelSrc | null {
     legend[ch] = [legend[ch], ...pieceFlags[i]].join(' ');
   }
   const flat = pieceFlags.flat();
-  if (g.require === 'axis' && !flat.some((f) => f === 'h' || f === 'v')) return null;
-  if (g.require === 'sleep' && !flat.some((f) => f[0] === 'z')) return null;
-  if (g.require === 'lock' && !flat.includes('lock')) return null;
-  if (g.require === 'big' && !hasBig) return null;
-  if (g.require === 'bar' && !hasBar) return null;
+  const has: Record<Mechanic, boolean> = {
+    axis: flat.some((f) => f === 'h' || f === 'v'),
+    sleep: flat.some((f) => f[0] === 'z'),
+    lock: flat.includes('lock'),
+    big: hasBig,
+    bar: hasBar,
+  };
+  if (g.require && !g.require.every((m) => has[m])) return null;
+  if (g.combo && [has.axis, has.sleep, has.lock, has.big].filter(Boolean).length < g.combo) return null;
   return { m: grid.map((r) => r.join('')), p: legend };
 }
 
@@ -128,10 +113,18 @@ interface Candidate {
   score: number;
 }
 
+const file = new URL('../src/levels/generated.json', import.meta.url);
+const existing: LevelSrc[][] = !all && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).chapters : [];
 const out: { chapters: LevelSrc[][] } = { chapters: [] };
-const seen = new Set<string>();
+const seen = new Set<string>(existing.flat().map((l) => l.m.join('/')));
 for (const [ci, ch] of CHAPTERS.entries()) {
   const g = ch.gen;
+  if (existing[ci]?.length) {
+    out.chapters.push(existing[ci]);
+    console.log(`chapter ${ci + 1} "${ch.name}": kept ${existing[ci].length} existing levels`);
+    continue;
+  }
+  seed = (baseSeed + ci * 1000003) >>> 0;
   const found: Candidate[] = [];
   let tries = 0;
   const started = Date.now();
@@ -156,4 +149,4 @@ for (const [ci, ch] of CHAPTERS.entries()) {
   const lens = found.map((f) => f.len);
   console.log(`chapter ${ci + 1} "${ch.name}": ${found.length}/${g.count} levels, moves ${Math.min(...lens)}-${Math.max(...lens)}, ${tries} tries, ${((Date.now() - started) / 1000).toFixed(1)}s`);
 }
-writeFileSync(new URL('../src/levels/generated.json', import.meta.url), JSON.stringify(out));
+writeFileSync(file, JSON.stringify(out));

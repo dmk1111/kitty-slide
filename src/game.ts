@@ -1,4 +1,5 @@
 import {
+  COLORS,
   DX,
   DY,
   goneCount,
@@ -16,10 +17,11 @@ import {
   type Move,
   type State,
 } from './engine.ts';
-import { drawBoard, drawCat, drawHand, drawHole, drawKey, IDLE_KINDS, PALETTE, type PieceLook } from './render.ts';
+import { accent, drawBoard, drawCat, drawHand, drawHole, drawKey, IDLE_KINDS, type PieceLook } from './render.ts';
 
 const IDLE_MS = 1800;
 import type { Sound } from './audio.ts';
+import { shapeOf } from './shapes.ts';
 
 interface Slide {
   i: number;
@@ -62,6 +64,8 @@ export interface GameHooks {
   onWin(): void;
   onStuck(stuck: boolean): void;
   onMove(): void;
+  /** Kitty Book pages met in play, such as cat:3, shape:L3 or trick:lock. */
+  onDiscover(ids: string[]): void;
 }
 
 const ease = (t: number) => 1 - (1 - t) * (1 - t);
@@ -129,6 +133,12 @@ export class Game {
     this.guided = guided;
     this.restart();
     this.resize();
+    const tricks: string[] = [];
+    if (this.L.stone.some((v) => v === 1)) tricks.push('trick:stone');
+    if (this.L.pieces.some((p) => p.axis)) tricks.push('trick:axis');
+    if (this.L.pieces.some((p) => p.sleep)) tricks.push('trick:sleep');
+    if (this.L.pieces.some((p) => p.lock)) tricks.push('trick:lock');
+    if (tricks.length) this.hooks.onDiscover(tricks);
   }
 
   restart() {
@@ -188,7 +198,7 @@ export class Game {
     this.blinkAt = Array.from({ length: n }, () => now + 1500 + Math.random() * 4000);
     this.idleAt = Array.from({ length: n }, () => now + 4000 + Math.random() * 12000);
     this.idleKind = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * IDLE_KINDS));
-    this.holeVis = Array.from({ length: 8 }, (_, c) => (holeOpen(this.L, this.s, c) ? 1 : 0));
+    this.holeVis = Array.from({ length: COLORS.length }, (_, c) => (holeOpen(this.L, this.s, c) ? 1 : 0));
     this.keyVis = this.L.keys.map((_, k) => (this.s.keys & (1 << k) ? 0 : 1));
   }
 
@@ -345,7 +355,7 @@ export class Game {
         this.falls.push({ i: sl.i, x: this.ox + sl.tx * S, y: this.oy + sl.ty * S, hx, hy, t0: performance.now() });
         this.sound.plop();
         this.sound.meow();
-        this.burst(hx, hy, 0, 10, PALETTE[this.L.pieces[sl.i].color].body);
+        this.burst(hx, hy, 0, 10, accent(this.L.pieces[sl.i].color));
       }
     } else {
       this.sound.bump();
@@ -376,8 +386,16 @@ export class Game {
   }
 
   private afterFall(i: number) {
-    const color = this.L.pieces[i].color;
-    if (!holeOpen(this.L, this.s, color) && this.holeVis[color] === 1) this.holeVis[color] = 0.999;
+    const p = this.L.pieces[i];
+    const color = p.color;
+    const met = ['cat:' + color];
+    const shape = shapeOf(p.cells);
+    if (shape) met.push('shape:' + shape);
+    if (!holeOpen(this.L, this.s, color) && this.holeVis[color] === 1) {
+      this.holeVis[color] = 0.999;
+      met.push('trick:close');
+    }
+    this.hooks.onDiscover(met);
     // sleepy cats that just woke up
     const g = goneCount(this.s);
     this.L.pieces.forEach((p, j) => {

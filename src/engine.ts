@@ -14,7 +14,8 @@ export type Dir = 0 | 1 | 2 | 3; // up, right, down, left
 export const DX = [0, 1, 0, -1];
 export const DY = [-1, 0, 1, 0];
 
-export const COLORS = 'roygcbpm';
+// Eight plain colours, then the patterned cats: a = calico, t = tuxedo.
+export const COLORS = 'roygcbpmat';
 export const AXIS_ANY = 0;
 export const AXIS_H = 1;
 export const AXIS_V = 2;

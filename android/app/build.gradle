@@ -24,21 +24,22 @@ android {
         }
     }
     signingConfigs {
-        // Family-only signing key, deliberately in the repo like a debug key, with Android's
-        // well-known debug password. It only keeps CI and local builds updatable over each other.
+        // The family signing key is not in the repo. CI decodes it from repository secrets,
+        // and local release builds get it through vault-run (see README). Without it, builds
+        // fall back to the standard debug key, which cannot update the CI-built app.
         family {
-            storeFile file('kittyslide-family.keystore')
-            storePassword 'android'
-            keyAlias 'kittyslide'
-            keyPassword 'android'
+            def ks = System.getenv("KS_FILE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("KS_PASSWORD")
+                keyAlias 'kittyslide'
+                keyPassword System.getenv("KS_PASSWORD")
+            }
         }
     }
     buildTypes {
-        debug {
-            signingConfig signingConfigs.family
-        }
         release {
-            signingConfig signingConfigs.family
+            signingConfig System.getenv("KS_FILE") ? signingConfigs.family : signingConfigs.debug
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
