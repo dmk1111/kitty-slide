@@ -129,6 +129,21 @@ Level map characters: `.` floor, `#` stone, space = no floor, `R O Y G C B P M A
 
 The launcher icon is drawn by the game's own renderer (`scripts/icon/icon.ts`), so it always matches the cats in the game. To change it, edit that file, start the dev server with `npx vite --port 5179`, and run `scripts/icon/build.sh`. That script renders every Android size with headless Chrome and also writes the 512×512 Play Store icon to `store/icon-512.png`.
 
+## Website
+
+The landing page lives in `site/` and is plain HTML with one stylesheet, so it needs no framework and loads almost instantly. The domain and the download, guide, credits and contact links are kept in `site/site.json`, which means moving to another domain is a one-line change there. `node scripts/site/build.ts` fills those values into the pages, inlines the CSS and writes the finished site to `site-dist/`, together with `robots.txt`, `sitemap.xml` and `CNAME`. The `Website` workflow builds and deploys it to GitHub Pages on every push that touches the site, and site-only pushes do not trigger a new APK release.
+
+The screenshots and the 1200×630 share image are drawn by the real game, so they stay in step with how it looks. To refresh them, start the dev server with `npx vite --port 5179` and run `scripts/site/images.sh`. It opens screens through the dev-only `?shot=` parameter (a level number, or `book`, `levels` or `story`) and writes WebP files in three widths into `site/img`. To preview the built site, run `python3 -m http.server 5190 --directory site-dist`.
+
+### Going live (one-time setup)
+
+1. Buy the domain in Cloudflare Registrar (it is set to `kittensofcosyhollow.com` in `site/site.json`; change it there first if you pick another one).
+2. In GitHub, verify the domain under **Settings → Pages → Verified domains** in your account settings. This stops anyone else from pointing a GitHub Pages site at it.
+3. In the repository, open **Settings → Pages**, set **Source** to **GitHub Actions**, and enter the domain under **Custom domain**. A site deployed by Actions takes its custom domain from this setting, not from the `CNAME` file.
+4. In Cloudflare DNS, add four `A` records for the bare domain (`185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`), four `AAAA` records (`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`) and a `CNAME` for `www` pointing to `dmk1111.github.io`. Leave them as **DNS only** (grey cloud) for now.
+5. Wait until GitHub shows that the certificate is ready, then tick **Enforce HTTPS**.
+6. Switch the records to **Proxied** (orange cloud), and set **SSL/TLS → Overview** to **Full (strict)** for the zone. Flexible mode causes a redirect loop with GitHub Pages.
+
 ## Sounds
 
 The meows are real cat recordings from Wikimedia Commons that are CC0 or public domain, plus kitten and big-cat voices made from them; see `public/sounds/CREDITS.md`. Only conditions-free clips (CC0 or public domain, or your own recordings) belong here, because the game may be sold. To add more, drop `meow11.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.

@@ -1,0 +1,100 @@
+/* Landing page styles; scripts/site/build.ts inlines this file into every page. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3b2a55;
+  background: linear-gradient(160deg, #ffd9ec 0%, #e3dcff 45%, #cdeffd 100%) fixed;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: #5b2fa8; }
+a:hover { color: #3b1a7a; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+header { padding: 18px 0; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #4a2a85; font-weight: 900; font-size: 20px; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 12px rgba(80, 40, 140, 0.25); }
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav a { text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 999px; }
+nav a:hover { background: rgba(255, 255, 255, 0.6); }
+
+h1, h2, h3 { color: #4a2a85; line-height: 1.15; margin: 0 0 16px; }
+h1 { font-size: clamp(44px, 7vw, 76px); font-weight: 900; letter-spacing: -1px; }
+h1 small { display: block; font-size: 0.42em; letter-spacing: 3px; color: #6a43b8; margin-bottom: 6px; }
+h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 900; }
+h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+p { margin: 0 0 16px; }
+
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
+.lead { font-size: 21px; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+.btn {
+  display: inline-block;
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+  transition: transform 0.1s;
+}
+.btn:active { transform: translateY(3px); }
+.btn-main { background: #18804a; color: #fff; box-shadow: 0 6px 0 #0f5c34, 0 12px 24px rgba(20, 100, 60, 0.3); }
+.btn-main:hover { color: #fff; background: #136e3f; }
+.btn-soft { background: #fff; color: #4a2a85; box-shadow: 0 6px 0 #d6c8f5; }
+.note { font-size: 16px; margin-top: 16px; }
+
+.tablet {
+  background: #2f2440;
+  padding: 3.2%;
+  border-radius: 6% / 9.6%;
+  box-shadow: 0 24px 60px rgba(60, 30, 100, 0.3);
+}
+.tablet img { border-radius: 3% / 4.8%; }
+.hero .tablet { transform: rotate(-2deg); }
+
+section { padding: 72px 0; }
+.card { background: #fff; border-radius: 28px; padding: 40px; box-shadow: 0 8px 0 rgba(172, 123, 255, 0.25), 0 16px 40px rgba(80, 40, 140, 0.12); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.split + .split { margin-top: 64px; }
+.split.flip > :first-child { order: 2; }
+.story p { font-size: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.grid3 .card { padding: 28px; }
+.facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+.facts li { padding-left: 34px; position: relative; }
+.facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #18804a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='%23fff'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+ol.steps { padding-left: 24px; margin: 0 0 16px; }
+ol.steps li { margin-bottom: 10px; }
+
+footer { padding: 40px 0 56px; font-size: 16px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav a { padding: 6px 10px; }
+
+.doc { max-width: 760px; margin: 0 auto 72px; }
+.doc h1 { font-size: clamp(36px, 5vw, 52px); }
+.doc h2 { font-size: 26px; margin-top: 32px; }
+
+@media (max-width: 860px) {
+  .hero, .split, .grid3, .facts { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 32px; padding-top: 16px; padding-bottom: 48px; }
+  .split.flip > :first-child { order: 0; }
+  .card { padding: 28px 22px; }
+  section { padding: 48px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

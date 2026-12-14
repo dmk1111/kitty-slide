@@ -378,3 +378,20 @@ function buildLevelList() {
 
 drawLogo();
 updateHome();
+
+// Dev server only: ?shot=<level>|book|levels|story opens a screen directly, for landing-page screenshots.
+if (import.meta.env.DEV) {
+  const shot = new URLSearchParams(location.search).get('shot');
+  if (shot === 'book') {
+    discover(PAGES.map((p) => p.id));
+    go('book');
+  } else if (shot === 'levels') {
+    for (let i = 0; i < 64; i++) markDone(i);
+    go('levels');
+  } else if (shot === 'story') {
+    startLevel(0);
+  } else if (shot) {
+    CHAPTERS.forEach((_, c) => markIntroShown(c));
+    startLevel(Number(shot) - 1);
+  }
+}
