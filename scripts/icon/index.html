@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kitty Slide icon</title>
+<style>html, body { margin: 0; background: transparent; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+  import { drawIcon, setHero } from './icon.ts';
+  const q = new URLSearchParams(location.search);
+  const W = Number(q.get('size') || 432);
+  if (q.get('hero')) setHero(Number(q.get('hero')));
+  const c = document.getElementById('c');
+  c.width = W;
+  c.height = W;
+  c.style.width = W + 'px';
+  const layer = q.get('layer') || 'full';
+  if (layer === 'preview') {
+    // what launchers show: the middle 72dp of 108, under a circle and a rounded-square mask, plus a tiny size
+    c.width = W * 3;
+    c.style.width = W * 3 + 'px';
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#3a3a4a';
+    ctx.fillRect(0, 0, W * 3, W);
+    const art = document.createElement('canvas');
+    art.width = W;
+    art.height = W;
+    const a = art.getContext('2d');
+    a.translate(-W / 4, -W / 4);
+    drawIcon(a, W * 1.5, 'full');
+    const pad = W * 0.08;
+    const s = W - 2 * pad;
+    for (const [i, round] of [[0, true], [1, false]]) {
+      ctx.save();
+      ctx.beginPath();
+      if (round) ctx.arc(i * W + W / 2, W / 2, s / 2, 0, Math.PI * 2);
+      else ctx.roundRect(i * W + pad, pad, s, s, s * 0.22);
+      ctx.clip();
+      ctx.drawImage(art, i * W + pad, pad, s, s);
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(2 * W + W / 2, W / 2, W * 0.12, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(art, 2 * W + W / 2 - W * 0.12, W / 2 - W * 0.12, W * 0.24, W * 0.24);
+    ctx.restore();
+  } else if (layer === 'legacy' || layer === 'legacy-round' || layer === 'store') {
+    // the visible middle 72dp, full size: Play Store icon (unmasked) and pre-adaptive launcher icons
+    const ctx = c.getContext('2d');
+    ctx.save();
+    ctx.beginPath();
+    if (layer === 'legacy-round') ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2);
+    else if (layer === 'legacy') ctx.roundRect(0, 0, W, W, W * 0.18);
+    else ctx.rect(0, 0, W, W);
+    ctx.clip();
+    ctx.translate(-W / 4, -W / 4);
+    drawIcon(ctx, W * 1.5, 'full');
+    ctx.restore();
+  } else {
+    drawIcon(c.getContext('2d'), W, layer);
+  }
+  document.title = 'ready';
+</script>
+</body>
+</html>

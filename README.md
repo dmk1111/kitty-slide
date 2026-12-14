@@ -125,6 +125,10 @@ The CI build fails on purpose when those secrets are missing, so it can never pu
 
 Level map characters: `.` floor, `#` stone, space = no floor, `R O Y G C B P M A T` = holes (red, orange, yellow, green, cyan, blue, purple, pink, calico, tuxedo), `k` = key, and digits or letters = cats. Each cat id gets a legend entry: `'1': 'r'` for a red cat, plus optional flags `h` / `v` (stripy), `z2` (sleepy until 2 cats are home), and `lock`.
 
+## App icon
+
+The launcher icon is drawn by the game's own renderer (`scripts/icon/icon.ts`), so it always matches the cats in the game. To change it, edit that file, start the dev server with `npx vite --port 5179`, and run `scripts/icon/build.sh`. That script renders every Android size with headless Chrome and also writes the 512×512 Play Store icon to `store/icon-512.png`.
+
 ## Sounds
 
 The meows are real cat recordings from Wikimedia Commons; see `public/sounds/CREDITS.md`. To add more, drop `meow10.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.
