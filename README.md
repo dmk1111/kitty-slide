@@ -137,6 +137,8 @@ The screenshots and the 1200×630 share image are drawn by the real game, so the
 
 ### Going live (one-time setup)
 
+Do this only after the first build signed with the new family key has been released, because the download button always serves the newest release, and the release before it still carries the old name, the old key and the removed sounds. Until Pages is enabled, the `Website` workflow fails at the deploy step, which is expected.
+
 1. Buy the domain in Cloudflare Registrar (it is set to `kittensofcosyhollow.com` in `site/site.json`; change it there first if you pick another one).
 2. In GitHub, verify the domain under **Settings → Pages → Verified domains** in your account settings. This stops anyone else from pointing a GitHub Pages site at it.
 3. In the repository, open **Settings → Pages**, set **Source** to **GitHub Actions**, and enter the domain under **Custom domain**. A site deployed by Actions takes its custom domain from this setting, not from the `CNAME` file.
