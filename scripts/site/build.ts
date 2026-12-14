@@ -15,6 +15,9 @@ const INDEXED = [
 
 const cfg = JSON.parse(readFileSync(join(SRC, 'site.json'), 'utf8')) as Record<string, string>;
 const url = cfg.url.replace(/\/$/, '');
+// Path prefix for local links, e.g. '/kitty-slide' while the site lives at <user>.github.io/kitty-slide.
+const base = new URL(url).pathname.replace(/\/$/, '');
+const host = new URL(url).host;
 
 // The date a page last changed in git, so sitemap and policy dates only move when the text does.
 function changed(file: string): Date {
@@ -44,6 +47,7 @@ for (const page of PAGES) {
   const vars: Record<string, string> = {
     CSS: css,
     URL: url,
+    BASE: base,
     APK: cfg.apk,
     GUIDE: cfg.guide,
     CREDITS: cfg.credits,
@@ -72,7 +76,8 @@ writeFileSync(
     INDEXED.map((p) => `  <url><loc>${url}${p.path}</loc><lastmod>${iso(changed(p.page))}</lastmod></url>\n`).join('') +
     '</urlset>\n',
 );
-writeFileSync(join(OUT, 'CNAME'), new URL(url).host + '\n');
+// A custom domain needs a CNAME file; the default github.io address must not have one.
+if (!host.endsWith('.github.io')) writeFileSync(join(OUT, 'CNAME'), host + '\n');
 // GitHub Pages would otherwise run Jekyll over the folder.
 writeFileSync(join(OUT, '.nojekyll'), '');
 

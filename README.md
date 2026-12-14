@@ -139,7 +139,7 @@ The screenshots and the 1200×630 share image are drawn by the real game, so the
 
 Do this only after the first build signed with the new family key has been released, because the download button always serves the newest release, and the release before it still carries the old name, the old key and the removed sounds. Until Pages is enabled, the `Website` workflow fails at the deploy step, which is expected.
 
-1. Buy the domain in Cloudflare Registrar (it is set to `kittensofcosyhollow.com` in `site/site.json`; change it there first if you pick another one).
+1. Buy the domain in Cloudflare Registrar, then set it as `url` in `site/site.json` (the site starts at `https://dmk1111.github.io/kitty-slide`, and the build only writes a `CNAME` file for a custom domain).
 2. In GitHub, verify the domain under **Settings → Pages → Verified domains** in your account settings. This stops anyone else from pointing a GitHub Pages site at it.
 3. In the repository, open **Settings → Pages**, set **Source** to **GitHub Actions**, and enter the domain under **Custom domain**. A site deployed by Actions takes its custom domain from this setting, not from the `CNAME` file.
 4. In Cloudflare DNS, add four `A` records for the bare domain (`185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`), four `AAAA` records (`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`) and a `CNAME` for `www` pointing to `dmk1111.github.io`. Leave them as **DNS only** (grey cloud) for now.
