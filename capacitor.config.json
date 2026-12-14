@@ -1,5 +1,5 @@
 {
-  "appId": "app.kittyslide.game",
+  "appId": "com.cosyhollow.kittens",
   "appName": "Kittens of Cosy Hollow",
   "webDir": "dist",
   "android": {

@@ -1,4 +1,4 @@
-package app.kittyslide.game;
+package com.cosyhollow.kittens;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

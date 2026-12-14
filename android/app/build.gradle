@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "app.kittyslide.game"
+    namespace = "com.cosyhollow.kittens"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.kittyslide.game"
+        applicationId "com.cosyhollow.kittens"
         minSdkVersion rootProject.ext.minSdkVersion
         // CI passes the run number so every new APK installs over the previous one.
         versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
