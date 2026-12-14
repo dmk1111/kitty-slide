@@ -1,6 +1,6 @@
 // Pure rules engine shared by the game, the solver, the level generator and the tests.
 //
-// Rules (Kitty Slide's own design):
+// Rules (this game's own design):
 // - A swipe slides one cat in a straight line until something stops it.
 // - Stones, the board edge, other cats and holes of a different colour stop a cat.
 // - A cat drops into its own colour's hole as soon as any part of it reaches that hole.

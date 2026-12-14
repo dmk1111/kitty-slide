@@ -1,7 +1,7 @@
 // Meows are real recordings (see public/sounds/CREDITS.md); every other sound
 // is synthesised here so the app ships with almost no audio weight.
 
-const MEOW_COUNT = 9;
+const MEOW_COUNT = 10;
 
 export class Sound {
   private ctx: AudioContext | null = null;

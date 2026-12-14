@@ -1,6 +1,6 @@
 {
   "appId": "app.kittyslide.game",
-  "appName": "Kitty Slide",
+  "appName": "Kittens of Cosy Hollow",
   "webDir": "dist",
   "android": {
     "allowMixedContent": false

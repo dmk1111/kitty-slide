@@ -75,7 +75,7 @@ jobs:
           TAG="build-${{ github.run_number }}"
           MSG="$(git log -1 --pretty=%s)"
           gh release create "$TAG" kitty-slide.apk \
-            --title "Kitty Slide build ${{ github.run_number }}" \
+            --title "Kittens of Cosy Hollow build ${{ github.run_number }}" \
             --notes "Built from ${GITHUB_SHA::7}: $MSG. Open this page on the tablet and tap kitty-slide.apk to install or update." \
             --target "$GITHUB_SHA" \
             --latest

@@ -1,6 +1,6 @@
-# Kitty Slide
+# Kittens of Cosy Hollow
 
-Kitty Slide is a private, ad-free puzzle game for the kids. You swipe a cat and it slides until something stops it, and it drops into the hole of its own colour. The app has no internet permission at all, so it cannot show ads or open links.
+Kittens of Cosy Hollow is an ad-free puzzle game for the kids. You swipe a cat and it slides until something stops it, and it drops into the hole of its own colour. The app has no internet permission at all, so it cannot show ads or open links.
 
 ## Game rules
 
@@ -47,7 +47,7 @@ You can also do this ahead of time: **Settings → Apps → Special app access �
 
 1. Tap **Install**.
 2. **Google Play Protect** may say the app is unknown or "Blocked by Play Protect". This happens because the game is not from the Play Store. Tap **More details → Install anyway**. If it offers to send the app for scanning, either answer is fine.
-3. Tap **Open**, or find the pink cat icon **Kitty Slide** on the home screen.
+3. Tap **Open**, or find the orange kitten icon **Cosy Hollow** on the home screen.
 
 The game asks for no permissions and has no internet access, so it cannot show ads, open links or make purchases.
 
@@ -60,7 +60,7 @@ Do **not** uninstall before updating: uninstalling deletes the saved progress.
 ### Making it kid-proof (optional)
 
 - **App pinning** keeps the kid inside the game. Turn it on in **Settings → Security → App pinning** (Samsung: **Settings → Security and privacy → More security settings → Pin app**). Then open the game, open the Recents screen, tap the app icon at the top of the card and choose **Pin**. To unpin, hold Back and Recents (or swipe up and hold on gesture navigation).
-- **Google Family Link** or the tablet's kids mode can limit the tablet to chosen apps; add Kitty Slide to the allowed list.
+- **Google Family Link** or the tablet's kids mode can limit the tablet to chosen apps; add Cosy Hollow to the allowed list.
 
 ### If something goes wrong
 
@@ -131,7 +131,7 @@ The launcher icon is drawn by the game's own renderer (`scripts/icon/icon.ts`), 
 
 ## Sounds
 
-The meows are real cat recordings from Wikimedia Commons; see `public/sounds/CREDITS.md`. To add more, drop `meow10.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.
+The meows are real cat recordings from Wikimedia Commons that are CC0 or public domain, plus kitten and big-cat voices made from them; see `public/sounds/CREDITS.md`. Only conditions-free clips (CC0 or public domain, or your own recordings) belong here, because the game may be sold. To add more, drop `meow11.mp3` etc. into `public/sounds/` and raise `MEOW_COUNT` in `src/audio.ts`. All other sounds are synthesised in code.
 
 ## iPad later
 

@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Kitty Slide</string>
-    <string name="title_activity_main">Kitty Slide</string>
+    <string name="app_name">Kittens of Cosy Hollow</string>
+    <!-- Shown under the launcher icon, where long names get cut off. -->
+    <string name="title_activity_main">Cosy Hollow</string>
     <string name="package_name">app.kittyslide.game</string>
     <string name="custom_url_scheme">app.kittyslide.game</string>
 </resources>

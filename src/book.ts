@@ -1,4 +1,4 @@
-// The story of Kitty Slide and the pages of the Kitty Book.
+// The story of Kittens of Cosy Hollow and the pages of the Kitty Book.
 // Pages open as the player meets each cat family, shape and trick.
 
 export const STORY_TITLE = 'The kittens of Cosy Hollow';
